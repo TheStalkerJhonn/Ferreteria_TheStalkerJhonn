@@ -3,333 +3,299 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Los Acosadores — Ferretería y Suministros</title>
+  <title>Los Acosadores</title>
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
   <style>
     :root {
-      --bg-dark: #0b0f17;
-      --bg-panel: #131a26;
-      --bg-card: #182232;
-      --accent: #ef4444;
-      --accent-hover: #dc2626;
-      --text-main: #f8fafc;
-      --text-muted: #94a3b8;
-      --border-subtle: rgba(255, 255, 255, 0.09);
+      --fondo: #141210;
+      --ventana: #1e1a16;
+      --ventana-alta: #26211c;
+      --cobre: #d97706;
+      --cobre-brillo: #f59e0b;
+      --texto: #faf6f0;
+      --suave: #b8afa4;
+      --borde: rgba(245, 158, 11, 0.22);
     }
     body {
-      background-color: var(--bg-dark);
-      color: var(--text-main);
-      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      background-color: var(--fondo);
+      color: var(--texto);
+      font-family: "Trebuchet MS", "Segoe UI", system-ui, sans-serif;
     }
-    .navbar-custom {
-      background-color: rgba(11, 15, 23, 0.92);
-      backdrop-filter: blur(10px);
-      border-bottom: 1px solid var(--border-subtle);
+    .barra-top {
+      background-color: var(--ventana);
+      border-bottom: 1px solid var(--borde);
     }
-    .brand-mark {
-      font-weight: 900;
-      letter-spacing: -0.02em;
-      color: #ffffff !important;
-    }
-    .brand-dot {
-      color: var(--accent);
-    }
-    .hero-dark {
-      padding: 4.5rem 0;
-      background:
-        radial-gradient(circle at 85% 20%, rgba(239, 68, 68, 0.16), transparent 45%),
-        radial-gradient(circle at 15% 80%, rgba(245, 158, 11, 0.10), transparent 40%),
-        var(--bg-dark);
-      border-bottom: 1px solid var(--border-subtle);
-    }
-    .pill-tag {
-      display: inline-block;
-      background: rgba(239, 68, 68, 0.15);
-      color: #fca5a5;
-      border: 1px solid rgba(239, 68, 68, 0.35);
-      font-size: 0.75rem;
-      font-weight: 700;
-      letter-spacing: 0.08em;
+    .marca-acosadores {
+      font-weight: 800;
+      letter-spacing: 0.04em;
       text-transform: uppercase;
-      padding: 0.35rem 0.8rem;
-      border-radius: 6px;
+      color: var(--cobre-brillo) !important;
+    }
+    .btn-cobre {
+      background-color: var(--cobre);
+      color: #141210;
+      font-weight: 700;
+      border: none;
+      border-radius: 999px;
+      padding: 0.65rem 1.6rem;
+      transition: transform 0.15s ease, background-color 0.15s ease;
+    }
+    .btn-cobre:hover {
+      background-color: var(--cobre-brillo);
+      color: #141210;
+      transform: translateY(-2px);
+    }
+    .btn-borde-cobre {
+      background-color: transparent;
+      color: var(--texto);
+      border: 2px solid var(--cobre);
+      border-radius: 999px;
+      padding: 0.6rem 1.5rem;
+      font-weight: 600;
+      transition: transform 0.15s ease, background-color 0.15s ease;
+    }
+    .btn-borde-cobre:hover {
+      background-color: rgba(217, 119, 6, 0.16);
+      color: var(--texto);
+      transform: translateY(-2px);
+    }
+    .ventana-portada {
+      background-color: var(--ventana);
+      border: 1px solid var(--borde);
+      border-radius: 24px;
+      overflow: hidden;
+    }
+    .banner-foto {
+      width: 100%;
+      height: 290px;
+      object-fit: cover;
+      display: block;
+    }
+    .ventana-rubro {
+      background-color: var(--ventana);
+      border: 1px solid var(--borde);
+      border-radius: 20px;
+      padding: 1.25rem;
+      height: 100%;
+    }
+    .ventana-rubro img {
+      width: 100%;
+      height: 165px;
+      object-fit: cover;
+      border-radius: 14px;
       margin-bottom: 1rem;
     }
-    .hero-heading {
-      font-size: clamp(2.2rem, 4.5vw, 3.4rem);
-      font-weight: 900;
-      line-height: 1.08;
+    .chip-filtro {
+      border-radius: 999px !important;
+      padding: 0.4rem 1.1rem !important;
+      font-weight: 600;
     }
-    .btn-rojo {
-      background-color: var(--accent);
-      border-color: var(--accent);
-      color: #fff;
-      font-weight: 700;
-      padding: 0.7rem 1.4rem;
-      border-radius: 8px;
+    .chip-filtro.activa {
+      background-color: var(--cobre) !important;
+      border-color: var(--cobre) !important;
+      color: #141210 !important;
     }
-    .btn-rojo:hover {
-      background-color: var(--accent-hover);
-      border-color: var(--accent-hover);
-      color: #fff;
-    }
-    .panel-box {
-      background-color: var(--bg-panel);
-      border: 1px solid var(--border-subtle);
-      border-radius: 16px;
-    }
-    .panel-box img {
-      width: 100%;
-      height: 240px;
-      object-fit: cover;
-      border-top-left-radius: 16px;
-      border-top-right-radius: 16px;
-    }
-    .dept-card {
-      background-color: var(--bg-card);
-      border: 1px solid var(--border-subtle);
+    .caja-producto {
+      background-color: var(--ventana-alta);
+      border-left: 4px solid var(--cobre);
+      border-top: 1px solid var(--borde);
+      border-right: 1px solid var(--borde);
+      border-bottom: 1px solid var(--borde);
       border-radius: 14px;
-      overflow: hidden;
+      padding: 1rem 1.15rem;
       height: 100%;
     }
-    .dept-card img {
-      width: 100%;
-      height: 175px;
-      object-fit: cover;
+    .input-oscuro {
+      background-color: var(--ventana-alta);
+      color: var(--texto);
+      border: 1px solid var(--borde);
+      border-radius: 999px;
+      padding-left: 1rem;
     }
-    .item-card {
-      background-color: var(--bg-card);
-      border: 1px solid var(--border-subtle);
-      border-radius: 12px;
-      height: 100%;
+    .input-oscuro::placeholder {
+      color: var(--suave);
     }
-    .form-control-dark {
-      background-color: var(--bg-card);
-      color: var(--text-main);
-      border: 1px solid var(--border-subtle);
+    .input-oscuro:focus {
+      background-color: var(--ventana-alta);
+      color: var(--texto);
+      border-color: var(--cobre-brillo);
+      box-shadow: 0 0 0 0.2rem rgba(245, 158, 11, 0.2);
     }
-    .form-control-dark::placeholder {
-      color: var(--text-muted);
-    }
-    .form-control-dark:focus {
-      background-color: var(--bg-card);
-      color: var(--text-main);
-      border-color: var(--accent);
-      box-shadow: 0 0 0 0.2rem rgba(239, 68, 68, 0.2);
-    }
-    .filter-btn.active {
-      background-color: var(--accent) !important;
-      border-color: var(--accent) !important;
-      color: #fff !important;
-    }
-    .text-muted-custom {
-      color: var(--text-muted);
+    .texto-suave {
+      color: var(--suave);
     }
     footer {
-      border-top: 1px solid var(--border-subtle);
-      background-color: #070a10;
-      color: var(--text-muted);
+      border-top: 1px solid var(--borde);
+      color: var(--suave);
     }
   </style>
 </head>
 <body>
-  <nav class="navbar navbar-expand-lg navbar-dark navbar-custom sticky-top">
+  <nav class="navbar navbar-expand-md navbar-dark barra-top py-3">
     <div class="container">
-      <a class="navbar-brand brand-mark fs-4" href="#">
-        Los Acosadores<span class="brand-dot">.</span>
-      </a>
-      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMain">
+      <a class="navbar-brand marca-acosadores fs-5" href="#">Los Acosadores</a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menuAcosadores">
         <span class="navbar-toggler-icon"></span>
       </button>
-      <div class="collapse navbar-collapse" id="navMain">
-        <ul class="navbar-nav ms-auto gap-lg-3">
-          <li class="nav-item"><a class="nav-link" href="#inicio">Inicio</a></li>
-          <li class="nav-item"><a class="nav-link" href="#departamentos">Departamentos</a></li>
-          <li class="nav-item"><a class="nav-link" href="#inventario">Inventario</a></li>
-          <li class="nav-item"><a class="nav-link" href="#pie">Soporte</a></li>
+      <div class="collapse navbar-collapse" id="menuAcosadores">
+        <ul class="navbar-nav mx-auto gap-md-4">
+          <li class="nav-item"><a class="nav-link" href="#portada">Portada</a></li>
+          <li class="nav-item"><a class="nav-link" href="#rubros">Rubros</a></li>
+          <li class="nav-item"><a class="nav-link" href="#stock">Stock</a></li>
         </ul>
+        <a href="#stock" class="btn btn-cobre btn-sm">Buscar artículo</a>
       </div>
     </div>
   </nav>
 
-  <header id="inicio" class="hero-dark">
-    <div class="container">
-      <div class="row align-items-center g-4">
-        <div class="col-lg-7">
-          <span class="pill-tag">Suministro directo de obra</span>
-          <h1 class="hero-heading mb-3">
-            Los Acosadores: potencia y precisión en cada proyecto.
-          </h1>
-          <p class="lead text-muted-custom mb-4">
-            Equipos de corte, perforación, sujeción y materiales listos para entrega inmediata en
-            <strong>Los Acosadores</strong>.
-          </p>
-          <div class="d-flex flex-wrap gap-3">
-            <a href="#inventario" class="btn btn-rojo">Explorar inventario</a>
-            <a href="#departamentos" class="btn btn-outline-light px-4 py-2 rounded-3">Ver departamentos</a>
-          </div>
-        </div>
-        <div class="col-lg-5">
-          <div class="panel-box shadow-lg">
-            <img
-              src="https://images.unsplash.com/photo-1572981779307-38b8cabb2407?auto=format&fit=crop&w=1000&q=80"
-              alt="Herramientas industriales en banco de trabajo"
-            />
-            <div class="p-4">
-              <div class="d-flex justify-content-between align-items-center mb-2">
-                <span class="fw-bold">Despacho rápido</span>
-                <span class="badge bg-danger">Activo</span>
-              </div>
-              <p class="small text-muted-custom mb-0">
-                Consulta disponibilidad por categoría o escribe directamente en el buscador del inventario.
-              </p>
-            </div>
-          </div>
+  <main class="container py-5">
+    <section id="portada" class="ventana-portada mb-5">
+      <img
+        src="https://images.unsplash.com/photo-1504148455328-c376907d081c?auto=format&fit=crop&w=1400&q=80"
+        alt="Mesa con herramientas de ferretería"
+        class="banner-foto"
+      />
+      <div class="p-4 p-md-5 text-center">
+        <h1 class="display-5 fw-bold mb-3">Los Acosadores</h1>
+        <p class="texto-suave mx-auto mb-4" style="max-width: 640px;">
+          Ferretería y suministros para reparaciones, instalaciones y obra diaria. Consulta la lista
+          filtrada o busca por nombre en segundos.
+        </p>
+        <div class="d-flex flex-wrap justify-content-center gap-3">
+          <a href="#stock" class="btn btn-cobre">Ver stock</a>
+          <a href="#rubros" class="btn btn-borde-cobre">Explorar rubros</a>
         </div>
       </div>
-    </div>
-  </header>
+    </section>
 
-  <section id="departamentos" class="py-5">
-    <div class="container">
-      <div class="mb-4">
-        <span class="pill-tag">Áreas de trabajo</span>
-        <h2 class="fw-bold mb-1">Departamentos de Los Acosadores</h2>
-        <p class="text-muted-custom mb-0">Organización directa por tipo de trabajo en campo.</p>
-      </div>
+    <section id="rubros" class="mb-5">
+      <h2 class="fw-bold mb-4">Rubros principales</h2>
       <div class="row g-4">
-        <div class="col-md-4">
-          <div class="dept-card">
+        <div class="col-sm-6 col-lg-3">
+          <div class="ventana-rubro">
             <img
-              src="https://images.unsplash.com/photo-1586864387967-d02ef85d93e8?auto=format&fit=crop&w=900&q=80"
+              src="https://images.unsplash.com/photo-1586864387967-d02ef85d93e8?auto=format&fit=crop&w=800&q=80"
               alt="Herramientas manuales"
             />
-            <div class="p-4">
-              <h5 class="fw-bold">Taller manual</h5>
-              <p class="small text-muted-custom mb-0">
-                Llaves combinadas, martillos, sierras, prensas y medidas exactas.
-              </p>
-            </div>
+            <h5 class="fw-bold mb-1">Herramientas de mano</h5>
+            <p class="small texto-suave mb-0">Llaves, martillos, alicates y destornilladores.</p>
           </div>
         </div>
-        <div class="col-md-4">
-          <div class="dept-card">
+        <div class="col-sm-6 col-lg-3">
+          <div class="ventana-rubro">
             <img
-              src="https://images.unsplash.com/photo-1504917595217-d4dc5ebe6122?auto=format&fit=crop&w=900&q=80"
-              alt="Herramientas eléctricas"
+              src="https://images.unsplash.com/photo-1572981779307-38b8cabb2407?auto=format&fit=crop&w=800&q=80"
+              alt="Equipos eléctricos"
             />
-            <div class="p-4">
-              <h5 class="fw-bold">Potencia y corte</h5>
-              <p class="small text-muted-custom mb-0">
-                Esmeriles, taladros, sierras circulares y accesorios de alto rendimiento.
-              </p>
-            </div>
+            <h5 class="fw-bold mb-1">Equipos eléctricos</h5>
+            <p class="small texto-suave mb-0">Taladros, amoladoras y sierras de trabajo.</p>
           </div>
         </div>
-        <div class="col-md-4">
-          <div class="dept-card">
+        <div class="col-sm-6 col-lg-3">
+          <div class="ventana-rubro">
             <img
-              src="https://images.unsplash.com/photo-1565043666747-69f6646db940?auto=format&fit=crop&w=900&q=80"
-              alt="Materiales y fijación"
+              src="https://images.unsplash.com/photo-1513467535987-fd81bc7d62f8?auto=format&fit=crop&w=800&q=80"
+              alt="Materiales de obra"
             />
-            <div class="p-4">
-              <h5 class="fw-bold">Obra y sujeción</h5>
-              <p class="small text-muted-custom mb-0">
-                Pernos, tarugos, discos abrasivos, adhesivos y insumos de instalación.
-              </p>
-            </div>
+            <h5 class="fw-bold mb-1">Materiales de obra</h5>
+            <p class="small texto-suave mb-0">Fijaciones, discos, adhesivos y medición.</p>
+          </div>
+        </div>
+        <div class="col-sm-6 col-lg-3">
+          <div class="ventana-rubro">
+            <img
+              src="https://images.unsplash.com/photo-1504917595217-d4dc5ebe6122?auto=format&fit=crop&w=800&q=80"
+              alt="Accesorios y repuestos"
+            />
+            <h5 class="fw-bold mb-1">Accesorios y repuestos</h5>
+            <p class="small texto-suave mb-0">Brocas, puntas, abrasivos y consumibles.</p>
           </div>
         </div>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <section id="inventario" class="py-5">
-    <div class="container">
-      <div class="row g-3 align-items-center justify-content-between mb-4">
-        <div class="col-lg-5">
-          <h2 class="fw-bold mb-1">Inventario disponible</h2>
-          <p class="text-muted-custom mb-0">Filtra por categoría o busca por nombre.</p>
-        </div>
-        <div class="col-lg-7 d-flex flex-wrap gap-2 justify-content-lg-end">
-          <button type="button" class="btn btn-sm btn-outline-light filter-btn active" data-cat="Todos">Todos</button>
-          <button type="button" class="btn btn-sm btn-outline-light filter-btn" data-cat="Manual">Manual</button>
-          <button type="button" class="btn btn-sm btn-outline-light filter-btn" data-cat="Eléctrica">Eléctrica</button>
-          <button type="button" class="btn btn-sm btn-outline-light filter-btn" data-cat="Obra">Obra</button>
+    <section id="stock">
+      <div class="d-flex flex-column flex-lg-row justify-content-between align-items-lg-center gap-3 mb-4">
+        <h2 class="fw-bold mb-0">Catálogo de Los Acosadores</h2>
+        <div class="d-flex flex-wrap align-items-center gap-2">
+          <button type="button" class="btn btn-sm btn-outline-warning chip-filtro activa" data-filtro="Todos">Todos</button>
+          <button type="button" class="btn btn-sm btn-outline-warning chip-filtro" data-filtro="Manual">Manual</button>
+          <button type="button" class="btn btn-sm btn-outline-warning chip-filtro" data-filtro="Eléctrica">Eléctrica</button>
+          <button type="button" class="btn btn-sm btn-outline-warning chip-filtro" data-filtro="Obra">Obra</button>
           <input
-            id="buscarItem"
+            id="filtroTexto"
             type="text"
-            class="form-control form-control-sm form-control-dark"
+            class="form-control form-control-sm input-oscuro"
             style="width: 210px;"
-            placeholder="Buscar..."
+            placeholder="Filtrar producto..."
           />
         </div>
       </div>
-      <div id="gridItems" class="row g-3"></div>
-    </div>
-  </section>
+      <div id="listaStock" class="row g-3"></div>
+    </section>
+  </main>
 
-  <footer id="pie" class="py-4">
+  <footer class="py-4 mt-5">
     <div class="container d-flex flex-column flex-sm-row justify-content-between align-items-center gap-2">
-      <div class="fw-bold text-white">Los Acosadores</div>
-      <div class="small">© 2026 Los Acosadores — Catálogo y descarga directa</div>
+      <span class="fw-bold" style="color: var(--cobre-brillo);">Los Acosadores</span>
+      <span class="small">Ferretería — 2026</span>
     </div>
   </footer>
 
   <script>
-    const items = [
-      { nombre: "Amoladora angular 4 1/2\"", cat: "Eléctrica", estado: "Disponible" },
-      { nombre: "Juego de llaves mixtas 12 pzas", cat: "Manual", estado: "Disponible" },
-      { nombre: "Disco de corte metal 115mm", cat: "Obra", estado: "Disponible" },
-      { nombre: "Taladro atornillador inalámbrico", cat: "Eléctrica", estado: "Disponible" },
-      { nombre: "Cinta métrica reforzada 5m", cat: "Manual", estado: "Disponible" },
-      { nombre: "Anclaje metálico expansión (50 und)", cat: "Obra", estado: "Disponible" }
+    const productos = [
+      { nombre: "Martillo carpintero mango ergonómico", rubro: "Manual", estado: "En stock" },
+      { nombre: "Amoladora angular 115mm", rubro: "Eléctrica", estado: "En stock" },
+      { nombre: "Juego de llaves combinadas", rubro: "Manual", estado: "En stock" },
+      { nombre: "Taladro percutor profesional", rubro: "Eléctrica", estado: "En stock" },
+      { nombre: "Caja de anclajes y tornillería", rubro: "Obra", estado: "En stock" },
+      { nombre: "Flexómetro metálico 5 metros", rubro: "Obra", estado: "En stock" }
     ];
 
-    let categoriaActiva = "Todos";
-    const grid = document.getElementById("gridItems");
-    const buscador = document.getElementById("buscarItem");
-    const botonesCat = document.querySelectorAll(".filter-btn");
+    let filtroRubro = "Todos";
+    const contenedor = document.getElementById("listaStock");
+    const inputTexto = document.getElementById("filtroTexto");
+    const botonesFiltro = document.querySelectorAll(".chip-filtro");
 
-    function pintar() {
-      const texto = buscador.value.trim().toLowerCase();
-      const lista = items.filter((item) => {
-        const matchCat = categoriaActiva === "Todos" || item.cat === categoriaActiva;
-        const matchTxt =
-          item.nombre.toLowerCase().includes(texto) || item.cat.toLowerCase().includes(texto);
-        return matchCat && matchTxt;
+    function renderizar() {
+      const consulta = inputTexto.value.trim().toLowerCase();
+      const filtrados = productos.filter((p) => {
+        const coincideRubro = filtroRubro === "Todos" || p.rubro === filtroRubro;
+        const coincideTexto =
+          p.nombre.toLowerCase().includes(consulta) || p.rubro.toLowerCase().includes(consulta);
+        return coincideRubro && coincideTexto;
       });
 
-      grid.innerHTML = lista.length
-        ? lista
+      contenedor.innerHTML = filtrados.length
+        ? filtrados
             .map(
-              (item) => `
+              (p) => `
               <div class="col-md-6 col-lg-4">
-                <div class="item-card p-3">
-                  <div class="d-flex justify-content-between align-items-start">
-                    <h6 class="fw-bold mb-1">${item.nombre}</h6>
-                    <span class="badge text-bg-danger">${item.estado}</span>
+                <div class="caja-producto d-flex justify-content-between align-items-center">
+                  <div>
+                    <div class="fw-bold">${p.nombre}</div>
+                    <div class="small texto-suave">${p.rubro}</div>
                   </div>
-                  <div class="small text-muted-custom">${item.cat}</div>
+                  <span class="badge rounded-pill text-bg-warning">${p.estado}</span>
                 </div>
               </div>
             `
             )
             .join("")
-        : `<div class="col-12"><div class="item-card p-4 text-center text-muted-custom">No se encontraron artículos con ese filtro.</div></div>`;
+        : `<div class="col-12"><div class="caja-producto text-center texto-suave">Sin coincidencias para el filtro actual.</div></div>`;
     }
 
-    botonesCat.forEach((btn) => {
+    botonesFiltro.forEach((btn) => {
       btn.addEventListener("click", () => {
-        botonesCat.forEach((b) => b.classList.remove("active"));
-        btn.classList.add("active");
-        categoriaActiva = btn.dataset.cat;
-        pintar();
+        botonesFiltro.forEach((b) => b.classList.remove("activa"));
+        btn.classList.add("activa");
+        filtroRubro = btn.dataset.filtro;
+        renderizar();
       });
     });
 
-    buscador.addEventListener("input", pintar);
-    pintar();
+    inputTexto.addEventListener("input", renderizar);
+    renderizar();
   </script>
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 </body>
