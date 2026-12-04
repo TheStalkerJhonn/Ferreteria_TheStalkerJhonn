@@ -1,7 +1,7 @@
-# Ferretería El Martillo
+# Los Acosadores
 
-Proyecto web de catálogo para ferretería.
+Catálogo web de ferretería.
 
-## Cómo abrirlo en tu computadora
+## Cómo abrirlo
 1. Descomprime la carpeta del proyecto.
-2. Abre `public/index.html` en cualquier navegador (Chrome, Firefox, Brave, etc.), o abre la carpeta en VS Code y usa Live Server.
+2. Abre `public/index.html` en tu navegador o en VS Code.
