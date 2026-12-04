@@ -1,0 +1,280 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ferretería El Martillo — Materiales y Herramientas</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <style>
+    :root {
+      --hw-primary: #d97706;
+      --hw-dark: #92400e;
+    }
+    body {
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      color: #1e293b;
+      background-color: #ffffff;
+    }
+    .navbar-brand {
+      font-weight: 800;
+      letter-spacing: -0.5px;
+      color: var(--hw-dark) !important;
+    }
+    .hero-section {
+      background: linear-gradient(135deg, #fffbeb 0%, #fef3c7 55%, #f8fafc 100%);
+      padding: 4.5rem 0;
+    }
+    .hero-badge {
+      background-color: #fde68a;
+      color: var(--hw-dark);
+      font-weight: 700;
+      font-size: 0.78rem;
+      letter-spacing: 0.06em;
+      padding: 0.4rem 0.85rem;
+      border-radius: 999px;
+      display: inline-block;
+      margin-bottom: 1rem;
+    }
+    .hero-title {
+      font-size: clamp(2.2rem, 4.5vw, 3.5rem);
+      font-weight: 800;
+      line-height: 1.12;
+      color: #0f172a;
+    }
+    .hero-img-wrap {
+      position: relative;
+      border-radius: 28px;
+      overflow: hidden;
+      box-shadow: 0 20px 45px rgba(146, 64, 14, 0.16);
+    }
+    .hero-img-wrap img {
+      width: 100%;
+      height: 410px;
+      object-fit: cover;
+      display: block;
+    }
+    .floating-tag {
+      position: absolute;
+      bottom: 18px;
+      right: 18px;
+      background: #ffffff;
+      color: var(--hw-dark);
+      font-weight: 700;
+      font-size: 0.85rem;
+      padding: 0.5rem 0.9rem;
+      border-radius: 999px;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.12);
+    }
+    .btn-hw {
+      background-color: var(--hw-primary);
+      border-color: var(--hw-primary);
+      color: #fff;
+      font-weight: 600;
+      padding: 0.7rem 1.4rem;
+      border-radius: 10px;
+    }
+    .btn-hw:hover {
+      background-color: var(--hw-dark);
+      border-color: var(--hw-dark);
+      color: #fff;
+    }
+    .category-card {
+      border: 1px solid #e2e8f0;
+      border-radius: 18px;
+      overflow: hidden;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+      height: 100%;
+      background: #fff;
+    }
+    .category-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 12px 28px rgba(15, 23, 42, 0.08);
+    }
+    .category-card img {
+      width: 100%;
+      height: 190px;
+      object-fit: cover;
+    }
+    .footer-box {
+      background-color: #0f172a;
+      color: #cbd5e1;
+      padding: 2.5rem 0;
+    }
+  </style>
+</head>
+<body>
+  <nav class="navbar navbar-expand-lg bg-white border-bottom sticky-top">
+    <div class="container">
+      <a class="navbar-brand fs-4" href="#">Ferretería El Martillo</a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menuNav">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="menuNav">
+        <ul class="navbar-nav ms-auto gap-lg-3">
+          <li class="nav-item"><a class="nav-link fw-medium" href="#inicio">Inicio</a></li>
+          <li class="nav-item"><a class="nav-link fw-medium" href="#categorias">Áreas</a></li>
+          <li class="nav-item"><a class="nav-link fw-medium" href="#catalogo">Catálogo</a></li>
+          <li class="nav-item"><a class="nav-link fw-medium" href="#contacto">Contacto</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <header id="inicio" class="hero-section">
+    <div class="container">
+      <div class="row align-items-center g-5">
+        <div class="col-lg-6">
+          <span class="hero-badge">CONSTRUCCIÓN Y HOGAR</span>
+          <h1 class="hero-title mb-3">Todo para construir y reparar con firmeza.</h1>
+          <p class="lead text-secondary mb-4">
+            En <strong>Ferretería El Martillo</strong> encuentras herramientas manuales y eléctricas,
+            material de construcción, plomería y electricidad con stock al día.
+          </p>
+          <div class="d-flex flex-wrap gap-3">
+            <a href="#catalogo" class="btn btn-hw">Ver catálogo</a>
+            <a href="#categorias" class="btn btn-outline-secondary px-4 py-2 rounded-3">Explorar áreas</a>
+          </div>
+        </div>
+        <div class="col-lg-6">
+          <div class="hero-img-wrap">
+            <img
+              src="https://images.unsplash.com/photo-1504148455328-c376907d081c?auto=format&fit=crop&w=1200&q=80"
+              alt="Herramientas de ferretería y taller"
+            />
+            <span class="floating-tag">Stock garantizado</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <section id="categorias" class="py-5">
+    <div class="container">
+      <div class="text-center mb-5">
+        <span class="hero-badge">SECCIONES PRINCIPALES</span>
+        <h2 class="fw-bold display-6">Soluciones para cada obra</h2>
+        <p class="text-secondary mx-auto" style="max-width: 600px;">
+          Materiales resistentes y herramientas confiables para maestros, técnicos y el hogar.
+        </p>
+      </div>
+      <div class="row g-4">
+        <div class="col-md-4">
+          <div class="category-card">
+            <img
+              src="https://images.unsplash.com/photo-1530124566582-a618bc2615dc?auto=format&fit=crop&w=900&q=80"
+              alt="Herramientas manuales y de precisión"
+            />
+            <div class="p-4">
+              <h5 class="fw-bold">Herramientas manuales</h5>
+              <p class="text-secondary small mb-0">
+                Martillos, llaves, destornilladores, alicates y flexómetros de uso diario.
+              </p>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="category-card">
+            <img
+              src="https://images.unsplash.com/photo-1581092160607-ee22621dd758?auto=format&fit=crop&w=900&q=80"
+              alt="Equipo eléctrico y de taller"
+            />
+            <div class="p-4">
+              <h5 class="fw-bold">Eléctrica y medición</h5>
+              <p class="text-secondary small mb-0">
+                Cables, interruptores, taladros, discos y accesorios de seguridad.
+              </p>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="category-card">
+            <img
+              src="https://images.unsplash.com/photo-1513467535987-fd81bc7d62f8?auto=format&fit=crop&w=900&q=80"
+              alt="Materiales de construcción y acabados"
+            />
+            <div class="p-4">
+              <h5 class="fw-bold">Construcción y fijación</h5>
+              <p class="text-secondary small mb-0">
+                Tornillería, anclajes, adhesivos, pinturas y tuberías para obra.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="catalogo" class="py-5 bg-light border-top border-bottom">
+    <div class="container">
+      <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center mb-4 gap-3">
+        <div>
+          <h2 class="fw-bold mb-1">Catálogo de productos</h2>
+          <p class="text-secondary mb-0">Filtra por nombre o categoría.</p>
+        </div>
+        <input
+          id="buscador"
+          type="text"
+          class="form-control"
+          style="max-width: 320px;"
+          placeholder="Buscar producto..."
+        />
+      </div>
+      <div id="listaProductos" class="row g-3"></div>
+    </div>
+  </section>
+
+  <footer id="contacto" class="footer-box">
+    <div class="container d-flex flex-column flex-md-row justify-content-between align-items-center gap-3">
+      <div>
+        <div class="fw-bold text-white fs-5">Ferretería El Martillo</div>
+        <div class="small">Catálogo web y paquete listo para descargar</div>
+      </div>
+      <div class="small text-secondary">
+        © 2026 Ferretería El Martillo — Todos los derechos reservados.
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const productos = [
+      { nombre: "Martillo de uña 16 oz", tipo: "Herramienta manual", stock: "En stock" },
+      { nombre: "Taladro percutor 750W", tipo: "Herramienta eléctrica", stock: "En stock" },
+      { nombre: "Caja de tornillos para madera (100 und)", tipo: "Fijación", stock: "En stock" },
+      { nombre: "Cinta aislante PVC 18m", tipo: "Electricidad", stock: "En stock" },
+      { nombre: "Silicona selladora transparente", tipo: "Construcción", stock: "En stock" },
+      { nombre: "Llave ajustable 10 pulgadas", tipo: "Herramienta manual", stock: "En stock" }
+    ];
+
+    const contenedor = document.getElementById("listaProductos");
+    const inputBuscar = document.getElementById("buscador");
+
+    function renderizar(filtro = "") {
+      const q = filtro.trim().toLowerCase();
+      const filtrados = productos.filter(
+        (p) => p.nombre.toLowerCase().includes(q) || p.tipo.toLowerCase().includes(q)
+      );
+      contenedor.innerHTML = filtrados
+        .map(
+          (p) => `
+          <div class="col-md-6 col-lg-4">
+            <div class="card border-0 shadow-sm h-100 rounded-4">
+              <div class="card-body">
+                <div class="d-flex justify-content-between align-items-start">
+                  <h6 class="fw-bold mb-1">${p.nombre}</h6>
+                  <span class="badge text-bg-warning rounded-pill">${p.stock}</span>
+                </div>
+                <div class="text-secondary small">${p.tipo}</div>
+              </div>
+            </div>
+          </div>
+        `
+        )
+        .join("");
+    }
+
+    inputBuscar.addEventListener("input", (e) => renderizar(e.target.value));
+    renderizar();
+  </script>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
